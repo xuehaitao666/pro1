@@ -1,0 +1,25 @@
+Information theory was developed by Claude E. Shannon in 1948 to find fundamental
+limits on signal processing operations such as compressing data and on reliably
+storing and communicating data.
+
+A key concept in information theory is the entropy of a random variable. Entropy
+quantifies the average level of information, surprise, or uncertainty inherent
+in the variable's possible outcomes. Lossless source coding theorem states that,
+for any stationary memoryless source, the average codeword length L of any
+uniquely decodable code satisfies L >= H(X), where H(X) denotes the source entropy.
+
+Huffman coding, invented by David A. Huffman in 1952, is an optimal prefix code
+that achieves the minimum expected code length among all methods that encode
+each source symbol separately. Although the expected code length L is at least
+the entropy H(X), the Huffman algorithm is guaranteed to achieve L < H(X) + 1.
+
+The redundancy of a code is defined as R = L - H(X). For Huffman codes operating
+on long blocks of independent and identically distributed symbols, the per-symbol
+redundancy can be made arbitrarily small, and in the limit the coding efficiency
+eta = H(X) / L approaches 1. In practical implementations on natural language
+text, eta is typically in the range 0.95 to 0.99 when single-character statistics
+are used, and even higher when context modelling is applied.
+
+This sample text contains a fairly typical distribution of letters and punctuation,
+so we expect the empirical entropy to be around 4.4 to 4.7 bits per byte, and the
+compression ratio of a per-byte Huffman coder to be roughly 1.7x to 1.8x.

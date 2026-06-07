@@ -1,0 +1,2 @@
+matplotlib>=3.5
+pytest>=7.0   # 仅测试需要，可不安装

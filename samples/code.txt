@@ -1,0 +1,58 @@
+#include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
+
+typedef struct Node {
+    int freq;
+    unsigned char symbol;
+    struct Node *left, *right;
+} Node;
+
+static int cmp_node(const void *a, const void *b) {
+    const Node *na = *(const Node * const *)a;
+    const Node *nb = *(const Node * const *)b;
+    return na->freq - nb->freq;
+}
+
+Node* build_huffman(const int freq[256]) {
+    Node *heap[256];
+    int n = 0;
+    for (int i = 0; i < 256; ++i) {
+        if (freq[i] > 0) {
+            Node *leaf = (Node *)malloc(sizeof(Node));
+            leaf->freq = freq[i];
+            leaf->symbol = (unsigned char)i;
+            leaf->left = leaf->right = NULL;
+            heap[n++] = leaf;
+        }
+    }
+    while (n > 1) {
+        qsort(heap, n, sizeof(Node *), cmp_node);
+        Node *a = heap[0];
+        Node *b = heap[1];
+        Node *m = (Node *)malloc(sizeof(Node));
+        m->freq = a->freq + b->freq;
+        m->left = a;
+        m->right = b;
+        for (int i = 2; i < n; ++i) heap[i - 2] = heap[i];
+        heap[n - 2] = m;
+        --n;
+    }
+    return heap[0];
+}
+
+int main(int argc, char **argv) {
+    if (argc < 2) {
+        fprintf(stderr, "usage: %s <file>\n", argv[0]);
+        return 1;
+    }
+    FILE *fp = fopen(argv[1], "rb");
+    if (!fp) { perror("fopen"); return 1; }
+    int freq[256] = {0};
+    int c;
+    while ((c = fgetc(fp)) != EOF) freq[c]++;
+    fclose(fp);
+    Node *root = build_huffman(freq);
+    printf("root freq = %d\n", root ? root->freq : -1);
+    return 0;
+}
